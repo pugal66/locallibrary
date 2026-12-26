@@ -68,6 +68,12 @@ class Book(models.Model):
         help_text="Select a genre for this book"
     )
 
+    language = models.ForeignKey(
+        'Language',
+        on_delete=models.SET_NULL, 
+        null=True
+        )
+
     class Meta:
         ordering = ['title', 'author']
 
@@ -118,7 +124,7 @@ class BookInstance(models.Model):
 
     def __str__(self):
         """String for representing the Model object."""
-        return f'{self.id} ({self.book.title})'
+        return f'{self.book.title}'
 
 
 class Author(models.Model):
@@ -139,3 +145,12 @@ class Author(models.Model):
     def __str__(self):
         """String for representing the Model object."""
         return f'{self.last_name}, {self.first_name}'
+
+class Language(models.Model): 
+    """Model representing the Language field"""
+
+    language = models.CharField(max_length=100)
+
+    def __str__(self):
+        return f'{self.language}'
+   
