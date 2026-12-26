@@ -1,5 +1,7 @@
+from django.shortcuts import get_object_or_404
 from django.shortcuts import render
 from .models import Book, Author, BookInstance, Genre
+from django.views import generic
 
 # Create your views here.
 def index(request):
@@ -24,3 +26,24 @@ def index(request):
     }
 
     return render(request, 'catalog/index.html', context)
+
+class BookListView(generic.ListView):
+    model = Book
+    paginate_by = 1
+    context_object_name = 'book_list'   # your own name for the list as a template variable
+    def get_queryset(self):
+        return Book.objects.filter(title__icontains='who')[:5] # Get 5 books containing the title war
+    template_name = 'catalog/book_list.html'  # Specify your own template name/location
+
+class BookDetailView(generic.DetailView):
+    model = Book
+
+    def book_detail_view(request, primary_key):
+        book = get_object_or_404(Book, pk=primary_key)
+        return render(request, 'catalog/book_detail.html', context={'book': book})
+
+class AuthorListView(generic.ListView):
+    model = Author
+
+class AuthorDetailView(generic.DetailView):
+    model = Author
