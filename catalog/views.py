@@ -16,13 +16,20 @@ def index(request):
 
     common_word_in_book = Book.objects.filter(title__icontains="habit").count()
 
+    num_visits = request.session.get("num_visits", 0)
+
+    num_visits += 1
+
+    request.session["num_visits"] = num_visits
+
     context = {
         'num_books' : book_count,
         'num_authors' : authors_count,
         'num_instances_available' : available_instance,
         'num_instances' : book_inst_count,
         'common_word_in_genre' : genre_count,
-        'common_word_in_book' : common_word_in_book
+        'common_word_in_book' : common_word_in_book,
+        'num_visits' : num_visits
     }
 
     return render(request, 'catalog/index.html', context)
